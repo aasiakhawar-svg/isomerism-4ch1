@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naming and Isomerism Board – Designed by Aasia Khawar</title>
+<style>
+:root{--bg:#f4f7fb;--fg:#1b2433;--card:#fff;--mut:#5b6678;--line:#d6deea;--c:#222;--h:#6b6b6b;--ok:#2e8b2e;--bad:#c62828;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161f;--fg:#e8edf5;--card:#1a2332;--mut:#9aa6b8;--line:#2c3a4f;--c:#eee;--h:#a9b2c0}}
+:root[data-theme="dark"]{--bg:#10161f;--fg:#e8edf5;--card:#1a2332;--mut:#9aa6b8;--line:#2c3a4f;--c:#eee;--h:#a9b2c0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#1F3864,#7030A0);color:#fff;padding:18px 16px;text-align:center}
+header small{display:block;font-size:15px;font-weight:700;font-style:italic;color:#ffe08a;letter-spacing:.3px}
+header h1{margin:4px 0 2px;font-size:24px}header p{margin:0;font-size:14px;opacity:.9}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 10px 6px;scrollbar-width:none}
+nav button{flex:0 0 auto;border:0;border-radius:20px;padding:9px 14px;font:700 15px system-ui;color:#fff;opacity:.55;cursor:pointer}
+nav button.on{opacity:1;box-shadow:0 2px 6px #0004}
+main{max-width:760px;margin:0 auto;padding:8px 12px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.hd{color:#fff;border-radius:14px;padding:12px 14px;font-size:21px;font-weight:800;margin-top:6px}
+.row{display:flex;gap:10px;margin:8px 0;align-items:flex-start}.row b{flex:0 0 66px;border-radius:10px;color:#fff;text-align:center;padding:4px 0;font-size:15px}
+.row div{flex:1}
+.svg{text-align:center;overflow-x:auto}.svg svg{max-width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:9px 13px;font:700 16px system-ui;cursor:pointer}
+.chip.on{border-color:#7030A0;background:#7030A022}.chip[disabled]{opacity:.35}
+.name{font-size:26px;font-weight:800;text-align:center;margin:4px 0}
+.s{color:#1F5FA8}.n{color:#2e8b2e}.b{color:#BF9000}.e{color:#c62828}
+.btn{border:0;background:#7030A0;color:#fff;border-radius:12px;padding:11px 18px;font:700 16px system-ui;cursor:pointer;margin:4px 4px 4px 0}
+.btn.g{background:#2e8b2e}.btn.r{background:#c62828}
+.msg{min-height:28px;font-weight:700;margin:6px 0}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{border:2px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;text-align:center;background:var(--card)}
+.m.sel{border-color:#7030A0}.m.done{border-color:var(--ok);background:#2e8b2e1a}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;border:2px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:11px 13px;font:600 17px system-ui;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:#2e8b2e22}.opt.no{border-color:var(--bad);background:#c6282822}
+.nm{transition:opacity .4s}
+footer{text-align:center;color:var(--mut);padding:10px 12px 22px;font-size:14px}
+</style></head><body>
+<header><small>Designed by Aasia Khawar</small><h1>Naming &amp; Isomerism Board</h1><p>IG XI Chemistry · tap through, play, match and test yourself</p></header>
+<nav id="nav"></nav><main id="app"></main>
+<footer>© Aasia Khawar · Naming and Isomerism Board</footer>
+<script>
+const COL=['#2E75B6','#548235','#ED7D31','#7030A0','#C00000','#1F4E79','#BF9000'];
+const AC={C:'var(--c)',H:'var(--h)',O:'#d62728'};
+// mol(): tokens "C[up,down]=" ; subs H O(=O) M(CH3) X(OH) -(none); trailing = means double bond to next
+function mol(s,o={}){const T=s.split(' ').map(t=>{const m=t.match(/^([A-Z])(?:\[(.),(.)\])?(=?)$/);const c=m[1]=='C';return{l:m[1],u:m[2]||(c?'H':'-'),d:m[3]||(c?'H':'-'),b:m[4]?2:1}});
+const W=T.length*40+30,Y=80,L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--c)" stroke-width="2.4"/>`;
+const A=(x,y,l)=>`<text x="${x}" y="${y+6}" text-anchor="middle" fill="${AC[l]}" font-weight="800" font-size="17">${l}</text>`;
+let g='',k=0;T.forEach((t,i)=>{const x=35+i*40;
+if(i<T.length-1){g+=t.b==2?L(x+10,Y-3,x+30,Y-3)+L(x+10,Y+3,x+30,Y+3):L(x+10,Y,x+30,Y)}
+[[t.u,-1],[t.d,1]].forEach(([u,s])=>{const y=Y+s*38;if(u=='-')return;
+if(u=='H'){g+=L(x,Y+s*10,x,y-s*10)+A(x,y,'H')}
+else if(u=='O'){g+=L(x-3,Y+s*10,x-3,y-s*10)+L(x+3,Y+s*10,x+3,y-s*10)+A(x,y,'O')}
+else if(u=='M'){g+=L(x,Y+s*10,x,y-s*10)+A(x,y,'C');[[x,y+s*38],[x-26,y+s*26],[x+26,y+s*26]].forEach(([hx,hy])=>{g+=L(x,y+s*10,hx+(hx-x)*0,hy-s*0)&&'';g+=`<line x1="${x+(hx-x)*.3}" y1="${y+(hy-y)*.3}" x2="${x+(hx-x)*.72}" y2="${y+(hy-y)*.72}" stroke="var(--c)" stroke-width="2.4"/>`+A(hx,hy,'H')})}
+else if(u=='X'){g+=L(x,Y+s*10,x,y-s*10)+A(x,y,'O')+L(x+9,y+s*7,x+20,y+s*17)+A(x+26,y+s*24,'H')}});
+g+=A(x,Y,t.l);if(t.l=='C'){k++;if(o.nums)g+=`<g class="nm" id="n${k}" opacity="0"><circle cx="${x}" cy="${Y+68}" r="13" fill="#2e8b2e"/><text x="${x}" y="${Y+74}" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">${k}</text></g>`}});
+return `<svg viewBox="0 0 ${W} ${o.nums?172:160}" width="${Math.min(W*1.15,560)}">${g}</svg>`}
+const S=['meth','eth','prop','but','pent'];
+const $=id=>document.getElementById(id);let cur=0;
+function head(i,t){return `<div class="hd" style="background:${COL[i]}">${i+1}. ${t}</div>`}
+function whw(i,a,b,c){return `<div class="card">${[['WHAT',a,'#2E75B6'],['WHY',b,'#BF9000'],['HOW',c,'#548235']].map(([l,t,k])=>`<div class="row"><b style="background:${k}">${l}?</b><div>${t}</div></div>`).join('')}</div>`}
+const steps=[
+()=>head(0,'Naming the carbon chain')+whw(0,'A name = <b class="s">stem</b> (how many carbons in the longest chain) + <b class="e">ending</b> (which series).','It is a universal code: count the carbons, then spot the functional group.','1 Find the longest chain (the –COOH carbon counts). 2 Count → stem. 3 Choose the ending. 4 Join them.')+`<div class="card"><b>Name builder</b> – pick the stem and the ending:<div class="chips" id="st"></div><div class="chips" id="en"></div><div class="name" id="nb"></div><div class="svg" id="nm"></div></div>`,
+()=>head(1,'Position numbers')+whw(1,'From 4 carbons up, a C=C or –OH can sit in different places. A <b class="n">position number</b> says where: <b class="s">but</b><b class="n">-1-</b><b class="e">ene</b>.','But-1-ene and but-2-ene are different compounds. The number removes doubt.','Number from the end <b>nearest</b> the functional group so it gets the <b>lowest</b> number.')+`<div class="card"><b>Animation:</b> CH₃–CH₂–CH=CH₂. Where is the double bond?<div class="svg">${mol('H C C C[H,-]= C',{nums:1})}</div><button class="btn r" onclick="num(0)">Number from the left</button><button class="btn g" onclick="num(1)">Number from the right</button><div class="msg" id="nmsg">Tap a button to watch the numbering.</div></div>`,
+()=>head(2,'Branched chains')+whw(2,'A <b class="b">branch</b> is a side chain. One carbon = <b class="b">methyl</b> (–CH₃). Name = <b class="n">number</b> + <b class="b">branch</b> + <b class="s">parent chain</b>.','Same atoms, different shape and properties – the name tells you which.','1 Find the longest chain. 2 Spot the branch. 3 Number from the end giving the lowest number. 4 Write number–branch + parent. Two the same → di: <b>2,2-dimethylpropane</b>.')+`<div class="card"><div class="chips" id="br"></div><div class="name" id="bn"></div><div class="svg" id="bm"></div></div>`,
+()=>head(3,'What are isomers?')+whw(3,'<b>Isomers</b> have the <b>same molecular formula</b> but <b>different structural formulae</b>. <b>Chain isomers</b>: different skeleton. <b>Position isomers</b>: group in a different place.','Different structure → different properties, e.g. propan-1-ol boils at 97 °C but propan-2-ol at 82 °C.','Same formula? Then compare how the atoms are joined. Turning a drawing over does not make a new isomer.')+`<div class="card"><div class="chips" id="is"></div><div class="grid" id="im"></div><div class="msg" id="ik"></div></div>`,
+()=>head(4,'Finding all the isomers')+whw(4,'A method that finds <b>every</b> isomer of a formula – none missed, none repeated.','Exams ask for “all the isomers of C₅H₁₂”. Marks are lost for missing one or repeating one.','1 Draw the straight chain. 2 Shorten it by one carbon → methyl branch (not on an end). 3 Shorten again. 4 Move any C=C or –OH. 5 Check every name is different.')+`<div class="card"><b>C₅H₁₂</b> – tap to reveal each isomer:<div class="grid" id="fa"></div><button class="btn" id="fb" onclick="fnext()">Reveal next isomer</button><div class="msg" id="fk"></div></div>`,
+()=>head(5,'Match it')+`<div class="card">Tap a <b>molecule</b>, then tap its <b>name</b>.<div class="grid" id="mm"></div><div class="chips" id="mn"></div><div class="msg" id="mk"></div></div>`,
+()=>head(6,'Quiz')+`<div class="card" id="qz"></div>`];
+function go(i){cur=i;$('app').innerHTML=steps[i]();[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',j==i));init[i]&&init[i]();scrollTo(0,0)}
+// 1 name builder
+let sn=3,en='ane';
+function nb(){$('st').innerHTML=S.map((s,i)=>`<button class="chip ${i==sn?'on':''}" onclick="sn=${i};nb()">${i+1} C · ${s}</button>`).join('');
+const E={ane:'–ane',ene:'–ene',ol:'–ol',acid:'–oic acid'};$('en').innerHTML=Object.keys(E).map(k=>`<button class="chip ${k==en?'on':''}" ${k=='ene'&&sn==0?'disabled':''} onclick="en='${k}';nb()">${E[k]}</button>`).join('');
+if(en=='ene'&&sn==0)en='ane';const n=sn+1,st=S[sn];let nm,sp;const C=x=>Array(x).fill('C').join(' ');
+if(en=='ane'){nm=`<span class=s>${st}</span><span class=e>ane</span>`;sp='H '+C(n)+' H'}
+else if(en=='ene'){nm=n==2?`<span class=s>eth</span><span class=e>ene</span>`:`<span class=s>${st}</span><span class=n>-1-</span><span class=e>ene</span>`;sp=n==2?'C= C':'C[H,H]= C[H,-] '+C(n-2)+' H'}
+else if(en=='ol'){nm=`<span class=s>${st}</span><span class=e>an</span>${n>2?'<span class=n>-1-</span>':''}<span class=e>ol</span>`;sp='H O '+C(n)+' H'}
+else{nm=`<span class=s>${st}</span><span class=e>anoic acid</span>`;sp='H '+(n>1?C(n-1)+' ':'')+'C[O,-] O H'}
+$('nb').innerHTML=nm;$('nm').innerHTML=mol(sp)}
+// 2 numbering animation
+function num(r){for(let i=1;i<=4;i++){const e=$('n'+i);e.setAttribute('opacity',0)}$('nmsg').innerHTML='';
+for(let k=1;k<=4;k++)setTimeout(()=>{const c=r?5-k:k,e=$('n'+c);e.querySelector('text').textContent=k;e.setAttribute('opacity',1)},k*600);
+setTimeout(()=>{$('nmsg').innerHTML=r?'<span class=ok>✔ Double bond starts at carbon 1 → but-1-ene. Lowest number wins!</span>':'<span class=no>✘ Double bond would be at 3 → but-3-ene is wrong. Number from the other end.</span>'},3000)}
+// 3 branches
+const BR=[['methylpropane','H C C[M,H] C H','<span class=b>methyl</span><span class=s>prop</span><span class=e>ane</span>'],['2-methylbutane','H C C[M,H] C C H','<span class=n>2-</span><span class=b>methyl</span><span class=s>but</span><span class=e>ane</span>'],['2,2-dimethylpropane','H C C[M,M] C H','<span class=n>2,2-</span><span class=b>dimethyl</span><span class=s>prop</span><span class=e>ane</span>']];
+function br(i){$('br').innerHTML=BR.map((b,j)=>`<button class="chip ${i==j?'on':''}" onclick="br(${j})">${b[0]}</button>`).join('');$('bn').innerHTML=BR[i][2];$('bm').innerHTML=mol(BR[i][1])}
+// 4 isomers
+const IS=[['Chain isomers','C₄H₁₀',[['butane','H C C C C H','b.p. about −1 °C'],['methylpropane','H C C[M,H] C H','b.p. about −12 °C']]],['Position isomers: alkenes','C₄H₈',[['but-1-ene','C[H,H]= C[H,-] C C H','C=C at carbon 1'],['but-2-ene','H C C[H,-]= C[-,H] C H','C=C at carbon 2']]],['Position isomers: alcohols','C₃H₈O',[['propan-1-ol','H O C C C H','b.p. 97 °C'],['propan-2-ol','H C C[X,H] C H','b.p. 82 °C']]]];
+function is(i){$('is').innerHTML=IS.map((b,j)=>`<button class="chip ${i==j?'on':''}" onclick="is(${j})">${b[0]}</button>`).join('');
+$('im').innerHTML=IS[i][2].map(m=>`<div class="m"><div class="svg">${mol(m[1])}</div><b>${m[0]}</b><br><small>${m[2]}</small></div>`).join('');$('ik').innerHTML=`Both have the molecular formula <b>${IS[i][1]}</b> but different structures.`}
+// 5 reveal
+const FA=[['pentane','H C C C C C H','straight chain'],['2-methylbutane','H C C[M,H] C C H','shorten by 1 → methyl on carbon 2'],['2,2-dimethylpropane','H C C[M,M] C H','shorten again → two methyls']];let fi=0;
+function fnext(){if(fi<3){fi++}fshow()}
+function fshow(){$('fa').innerHTML=FA.slice(0,fi).map(m=>`<div class="m"><div class="svg">${mol(m[1])}</div><b>${m[0]}</b><br><small>${m[2]}</small></div>`).join('');
+$('fk').innerHTML=fi==3?'<span class=ok>✔ That is all 3. Careful: 3-methylbutane is just 2-methylbutane numbered from the other end!</span>':'';if(fi==3)$('fb').style.display='none'}
+// 6 match
+const MT=[['butane','H C C C C H'],['methylpropane','H C C[M,H] C H'],['but-1-ene','C[H,H]= C[H,-] C C H'],['propan-2-ol','H C C[X,H] C H']];let ms=null,md=0;
+function mm(){md=0;ms=null;$('mm').innerHTML=MT.map((m,i)=>`<div class="m" id="m${i}" onclick="pm(${i})">${mol(m[1])}</div>`).join('');
+$('mn').innerHTML=[...MT].sort((a,b)=>a[0]<b[0]?1:-1).map(m=>`<button class="chip" id="c${m[0]}" onclick="pn('${m[0]}')">${m[0]}</button>`).join('');$('mk').innerHTML=''}
+function pm(i){if($('m'+i).classList.contains('done'))return;document.querySelectorAll('.m').forEach(e=>e.classList.remove('sel'));$('m'+i).classList.add('sel');ms=i}
+function pn(n){if(ms===null){$('mk').innerHTML='Tap a molecule first.';return}
+if(MT[ms][0]==n){$('m'+ms).classList.replace('sel','done');$('c'+n).disabled=true;ms=null;md++;$('mk').innerHTML=md==4?'<span class=ok>★ All matched – brilliant!</span>':'<span class=ok>✔ Correct!</span>'}else $('mk').innerHTML='<span class=no>✘ Not that one – count carbons, then look for the group or branch.</span>'}
+// 7 quiz
+const Q=[['This molecule is called…','H C C C C[O,-] O H',['butanol','butanoic acid','propanoic acid','butane'],1,'Four carbons (the COOH carbon counts) and –COOH → butanoic acid.'],
+['Which is the correct name for CH₂=CH–CH₂–CH₃?','',['but-3-ene','butene-4','but-1-ene','but-2-ene'],2,'Number from the end nearest the C=C: it starts at carbon 1.'],
+['Name this molecule.','H C C[M,H] C C H',['pentane','3-methylbutane','2-methylbutane','2,2-dimethylpropane'],2,'Longest chain 4 C, methyl on carbon 2.'],
+['Which pair are isomers?','',['ethane / ethene','propane / propene','methanol / methanoic acid','butane / methylpropane'],3,'Both are C₄H₁₀ with different structures (chain isomers).'],
+['How many structural isomers does C₅H₁₂ have?','',['2','3','4','5'],1,'Pentane, 2-methylbutane and 2,2-dimethylpropane.']];let qi=0,qs=0;
+function qz(){if(qi==5){$('qz').innerHTML=`<div class="name">Score: ${qs} / 5</div><p style="text-align:center">${qs==5?'Perfect! Brilliant chemist ★':qs>=3?'Well done – review the steps you missed.':'Keep going – revisit steps 1–5 and try again.'}</p><div style="text-align:center"><button class="btn" onclick="qi=0;qs=0;qz()">Try again</button></div>`;return}
+const q=Q[qi];$('qz').innerHTML=`<b>Question ${qi+1} of 5</b><p>${q[0]}</p>${q[1]?`<div class="svg">${mol(q[1])}</div>`:''}${q[2].map((o,i)=>`<button class="opt" onclick="qa(${i})">${o}</button>`).join('')}<div class="msg" id="qk"></div>`}
+function qa(i){const q=Q[qi],b=document.querySelectorAll('.opt');if(b[0].disabled)return;b.forEach(x=>x.disabled=true);b[q[3]].classList.add('ok');if(i==q[3])qs++;else b[i].classList.add('no');
+$('qk').innerHTML=(i==q[3]?'<span class=ok>✔ Correct! </span>':'<span class=no>✘ Not quite. </span>')+q[4]+`<br><button class="btn" onclick="qi++;qz()">${qi==4?'See my score':'Next'}</button>`}
+const init=[()=>nb(),null,()=>br(1),()=>is(0),()=>{fi=0;fshow();$('fk').innerHTML='Tap the button to start.'},mm,qz];
+['1 Naming','2 Numbers','3 Branches','4 Isomers','5 Find all','Match','Quiz'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.style.background=COL[i];b.onclick=()=>go(i);$('nav').appendChild(b)});
+go(0);
+</script></body></html>
